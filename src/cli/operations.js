@@ -4,5 +4,6 @@ import { ls } from "../navigation/ls.js";
 import { cat } from "../file/cat.js";
 import { add } from "../file/add.js";
 import { mkdir } from "../file/mkdir.js";
+import { rn } from "../file/rn.js";
 
-export const operations = { up, cd, ls, cat, add, mkdir };
+export const operations = { up, cd, ls, cat, add, mkdir, rn };
