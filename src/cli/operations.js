@@ -10,6 +10,8 @@ import { mv } from "../file/mv.js";
 import { rm } from "../file/rm.js";
 import { os } from "../os.js";
 import { hash } from "../hash.js";
+import { compress } from "../compress.js";
+import { decompress } from "../decompress.js";
 
 export const operations = {
   up,
@@ -24,4 +26,6 @@ export const operations = {
   rm,
   os,
   hash,
+  compress,
+  decompress,
 };
