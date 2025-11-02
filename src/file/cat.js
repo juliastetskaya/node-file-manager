@@ -1,36 +1,31 @@
-import {
-  invalidInput,
-  safeResolvePath,
-  showCwd,
-  operationFailed,
-} from "../utils/index.js";
-import fsPromises from "node:fs/promises";
+import { invalidInput } from "../utils/index.js";
+import { stdout } from "process";
 import { createReadStream } from "node:fs";
+import path from "node:path";
+import { cwd } from "node:process";
 
-export const cat = async (target, rl) => {
-  if (!target) {
+export const cat = async (filePath) => {
+  if (!filePath) {
     invalidInput();
     return;
   }
 
-  const fullPath = safeResolvePath(target);
-  try {
-    const stat = await fsPromises.stat(fullPath);
-    if (!stat.isFile()) {
-      invalidInput();
-      return;
-    }
-    const rs = createReadStream(fullPath, { encoding: "utf8" });
-    rs.on("error", (err) => {
-      operationFailed(err);
+  const fullPath = path.resolve(cwd(), filePath);
+
+  return new Promise((resolve, reject) => {
+    const readStream = createReadStream(fullPath, { encoding: "utf8" });
+
+    readStream.on("data", (chunk) => {
+      stdout.write(chunk);
     });
-    rs.on("end", () => {
-      if (!process.stdout.isTTY) process.stdout.write("\n");
-      showCwd();
-      rl.prompt();
+
+    readStream.on("end", () => {
+      console.log();
+      resolve();
     });
-    rs.pipe(process.stdout, { end: false });
-  } catch (err) {
-    operationFailed(err);
-  }
+
+    readStream.on("error", (error) => {
+      reject(error);
+    });
+  });
 };
