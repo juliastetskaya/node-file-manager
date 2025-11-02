@@ -8,5 +8,20 @@ import { rn } from "../file/rn.js";
 import { cp } from "../file/cp.js";
 import { mv } from "../file/mv.js";
 import { rm } from "../file/rm.js";
+import { os } from "../os.js";
+import { hash } from "../hash.js";
 
-export const operations = { up, cd, ls, cat, add, mkdir, rn, cp, mv, rm };
+export const operations = {
+  up,
+  cd,
+  ls,
+  cat,
+  add,
+  mkdir,
+  rn,
+  cp,
+  mv,
+  rm,
+  os,
+  hash,
+};
