@@ -43,8 +43,9 @@ rl.on("line", async (input) => {
   const handler = operations[operation];
 
   try {
-    await handler(...args);
+    await handler(...args, rl);
   } catch (error) {
+    console.log("Error", error);
     if (error.message.startsWith("Operation failed")) {
       console.log(error.message);
     } else {

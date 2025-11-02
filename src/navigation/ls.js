@@ -28,7 +28,7 @@ export const ls = async () => {
       const name = item.name.padEnd(30, " ");
       console.log(`${String(index + 1).padEnd(6)}| ${name}| ${item.type}`);
     });
-  } catch {
-    throw new Error("Operation failed!");
+  } catch (err) {
+    throw new Error(`Operation failed: ${err.message}`);
   }
 };

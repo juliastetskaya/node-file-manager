@@ -1,10 +1,10 @@
 import { chdir } from "node:process";
 
-import { getAbsolutePath } from "../utils/index.js";
+import { safeResolvePath } from "../utils/index.js";
 
 export const cd = (pathToDir) => {
   try {
-    chdir(getAbsolutePath(pathToDir));
+    chdir(safeResolvePath(pathToDir));
   } catch (error) {
     if (error.code === "ENOENT")
       throw new Error("Operation failed: no such directory!");
