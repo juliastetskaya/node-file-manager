@@ -42,10 +42,14 @@ rl.on("line", async (input) => {
   const [operation, ...args] = input.split(" ");
   const handler = operations[operation];
 
-  if (!handler) {
-    invalidInput();
-  } else {
+  try {
     await handler(...args);
+  } catch (error) {
+    if (error.message.startsWith("Operation failed:")) {
+      console.log(error.message);
+    } else {
+      invalidInput();
+    }
   }
 
   showCwd();
