@@ -7,5 +7,6 @@ import { mkdir } from "../file/mkdir.js";
 import { rn } from "../file/rn.js";
 import { cp } from "../file/cp.js";
 import { mv } from "../file/mv.js";
+import { rm } from "../file/rm.js";
 
-export const operations = { up, cd, ls, cat, add, mkdir, rn, cp, mv };
+export const operations = { up, cd, ls, cat, add, mkdir, rn, cp, mv, rm };
