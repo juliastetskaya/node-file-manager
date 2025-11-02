@@ -1,4 +1,9 @@
-import { invalidInput, safeResolvePath, showCwd } from "../utils/index.js";
+import {
+  invalidInput,
+  safeResolvePath,
+  showCwd,
+  operationFailed,
+} from "../utils/index.js";
 import fsPromises from "node:fs/promises";
 import { createReadStream } from "node:fs";
 
@@ -17,7 +22,7 @@ export const cat = async (target, rl) => {
     }
     const rs = createReadStream(fullPath, { encoding: "utf8" });
     rs.on("error", (err) => {
-      throw new Error(`Operation failed: ${err.message}`);
+      operationFailed(err);
     });
     rs.on("end", () => {
       if (!process.stdout.isTTY) process.stdout.write("\n");
@@ -26,6 +31,6 @@ export const cat = async (target, rl) => {
     });
     rs.pipe(process.stdout, { end: false });
   } catch (err) {
-    throw new Error(`Operation failed: ${err.message}`);
+    operationFailed(err);
   }
 };

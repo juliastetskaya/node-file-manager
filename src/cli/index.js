@@ -45,7 +45,6 @@ rl.on("line", async (input) => {
   try {
     await handler(...args, rl);
   } catch (error) {
-    console.log("Error", error);
     if (error.message.startsWith("Operation failed")) {
       console.log(error.message);
     } else {

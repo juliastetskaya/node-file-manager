@@ -1,5 +1,6 @@
 import { cwd } from "node:process";
 import { readdir } from "node:fs/promises";
+import { operationFailed } from "../utils/index.js";
 
 export const ls = async () => {
   try {
@@ -29,6 +30,6 @@ export const ls = async () => {
       console.log(`${String(index + 1).padEnd(6)}| ${name}| ${item.type}`);
     });
   } catch (err) {
-    throw new Error(`Operation failed: ${err.message}`);
+    operationFailed(err);
   }
 };

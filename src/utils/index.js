@@ -9,4 +9,8 @@ export function invalidInput() {
   console.log("Invalid input");
 }
 
+export function operationFailed(err) {
+  throw new Error(`Operation failed: ${err?.message}`);
+}
+
 export const safeResolvePath = (pathToDir) => path.resolve(cwd(), pathToDir);
